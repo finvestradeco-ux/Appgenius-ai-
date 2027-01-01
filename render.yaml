@@ -1,0 +1,93 @@
+# Render Blueprint for AppGenius AI.
+# Deploy from the repository root using Render -> New -> Blueprint.
+# Free instances are preview-only: SQLite files are ephemeral on Render Free.
+services:
+  - type: web
+    name: appgenius-ai
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: appgenius-ai-free-deploy
+    buildCommand: npm install --no-audit --no-fund && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: appgenius-private-pdfs
+      - key: ADMIN_BOOTSTRAP_TOKEN
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: RAZORPAY_PLAN_STARTER_MONTHLY
+        sync: false
+      - key: RAZORPAY_PLAN_STARTER_YEARLY
+        sync: false
+      - key: RAZORPAY_PLAN_PRO_MONTHLY
+        sync: false
+      - key: RAZORPAY_PLAN_PRO_YEARLY
+        sync: false
+      - key: RAZORPAY_PLAN_BUSINESS_MONTHLY
+        sync: false
+      - key: RAZORPAY_PLAN_BUSINESS_YEARLY
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: AI_MODEL
+        value: gpt-4o-mini
+
+  - type: web
+    name: genius-ai-api-gateway
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: genius-api-gateway
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: GATEWAY_API_KEY
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: AI_MODEL
+        value: gpt-4o-mini
+      - key: UPSTREAM_TIMEOUT_MS
+        value: 45000
+      - key: VIDEO_BASE_URL
+        sync: false
+      - key: VIDEO_API_KEY
+        sync: false
+      - key: VIDEO_CREATE_PATH
+        value: /v1/videos
+      - key: VIDEO_STATUS_PATH
+        value: /v1/videos/:id

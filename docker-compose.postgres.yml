@@ -1,0 +1,21 @@
+# Local-only PostgreSQL for development and migration rehearsal.
+# Do not use this file as a public production database deployment.
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: appgenius
+      POSTGRES_USER: appgenius
+      POSTGRES_PASSWORD: ${LOCAL_POSTGRES_PASSWORD:?Set LOCAL_POSTGRES_PASSWORD in your shell}
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - appgenius_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appgenius -d appgenius"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  appgenius_pgdata:

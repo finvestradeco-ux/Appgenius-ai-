@@ -1,0 +1,23 @@
+{
+  "name": "appgenius-ai-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/verify-all.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "readiness": "node scripts/production-readiness.mjs",
+    "release:gate": "node scripts/production-release-gate.mjs",
+    "diagnose": "node scripts/environment-diagnostics.mjs",
+    "build:web": "npm run build --workspace appgenius-ai",
+    "check:gateway": "node --check genius-api-gateway/src/server.js",
+    "build:android:debug": "npm run android:debug --workspace appgenius-ai-mobile",
+    "build:android:release": "npm run android:release --workspace appgenius-ai-mobile",
+    "build:android:bundle": "npm run android:bundle --workspace appgenius-ai-mobile"
+  },
+  "workspaces": [
+    "appgenius-ai-free-deploy",
+    "genius-api-gateway",
+    "appgenius-ai-mobile"
+  ]
+}
